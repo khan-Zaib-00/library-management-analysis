@@ -1,0 +1,40 @@
+import pandas as pd
+
+df = pd.read_csv("library_books.csv")
+print(df)
+print(df.head())
+df.info()
+print(df.describe())
+df["Total_Value"]  = df["Copies"] * df["Price"]
+print("\nLibrary Data")
+print(df)
+total_value = df["Total_Value"].sum()
+print("\nTotal Library Value")
+print(total_value)
+highest_value = df.loc[df["Total_Value"].idxmax()]
+print("\nExpensive Book")
+print(highest_value)
+lowest_value = df.loc[df["Total_Value"].idxmin()]
+print("\nCheapest Book")
+print(lowest_value)
+category_value = df.groupby("Category")["Total_Value"].sum()
+print("\nCategory Wise Total Value")
+print(category_value)
+top_5 = df.sort_values(by="Total_Value", ascending=False).head(5)
+print("\nTop 5 Expensive Books")
+print(top_5)
+library_report = df.sort_values(by="Total_Value", ascending=False)
+print("\nLibrary Report")
+print(library_report)
+library_report.to_csv("library_report.csv", index=False)
+print("Library Report Saved Successfully")
+more_copies = df.loc[df["Copies"].idxmax()]
+print("\nMore Available Book")
+print(more_copies)
+less_copies = df.loc[df["Copies"].idxmin()]
+print("\nLess Available Book")
+print(less_copies)
+print("\nAverage Copies")
+print(df["Copies"].mean())
+print("\nAverage Book Price")
+print(df["Price"].mean())
